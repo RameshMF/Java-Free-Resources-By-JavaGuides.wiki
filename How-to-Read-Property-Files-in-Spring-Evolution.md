@@ -65,3 +65,36 @@ Here is how properties can be read from a file using the util namespace:
 </beans>
 ```
 The advantage of using the util namespace is that the properties are loaded in a java.util. Properties object named dbProp that can be used in other beans’ configurations. In order to access those values and inject them into other beans, SpEl is needed, which is why the values are injected using #{}, which is typical SpEL syntax to access a property of an object; basically, #{dbProp.url} is equivalent to dbProp.getProperty("url").
+
+We were taught three methods of reading properties from files using Spring. There is a fourth one. Using Java Configurations and annotations,the same thing looks like this:
+```java
+import javax.sql.DataSource;
+import java.sql.SQLException;
+@Configuration
+@PropertySource("classpath:db/datasource.properties")
+public class DataSourceConfig {
+    @Value("${driverClassName}")
+    private String driverClassName;
+    @Value("${url}")
+    private String url;
+    @Value("${username}")
+    private String username;
+    @Value("${password}")
+    private String password;
+    @Bean
+    public DataSource dataSource() throws SQLException {
+        DriverManagerDataSource ds = new DriverManagerDataSource();
+        ds.setDriverClassName(driverClassName);
+        ds.setUrl(url);
+        ds.setUsername(username);
+        ds.setPassword(password);
+        return ds;
+    }
+    // needed to resolve the properties injected with @Value
+    @Bean
+    public static PropertySourcesPlaceholderConfigurer
+    propertySourcesPlaceholderConfigurer() {
+        return new PropertySourcesPlaceholderConfigurer();
+    }
+}
+```
