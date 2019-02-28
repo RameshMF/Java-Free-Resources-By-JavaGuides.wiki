@@ -1,4 +1,4 @@
-In this article, we will create a "hello world" application that sends messages back and forth, between a browser and the server. WebSocket is a very thin, lightweight layer above TCP. It makes it very suitable to use "subprotocols" to embed messages. In this article, we’ll dive in and use STOMP messaging with Spring boot to create an interactive web application.
+In this article, we will create a simple Spring boot + WebSocket web application that sends messages back and forth, between a browser and the server. WebSocket is a very thin, lightweight layer above TCP. It makes it very suitable to use "subprotocols" to embed messages. In this article, we’ll dive in and use STOMP messaging with Spring boot to create an interactive web application.
 
 Before getting started, let me explain a few concepts like what is WebSocket, STOMP, and SOCKJS etc.
 ## What is WebSocket?
