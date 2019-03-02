@@ -30,15 +30,15 @@ There are many ways to create a Spring Boot application. The simplest way is to 
 diagram here
 
 Look at the above diagram, we have specified following details:
-Generate: Maven Project
-Java Version: 1.8 (Default)
-Spring Boot:2.0.4
-Group: net.javaguides.springboot
-Artifact: springboot-jms
-Name: springboot-jmsn
-Package Name : net.javaguides.springboot
-Packaging: jar (This is the default value)
-Dependencies: Web, ActiveMQ
+* Generate: Maven Project
+* Java Version: 1.8 (Default)
+* Spring Boot:2.0.4
+* Group: net.javaguides.springboot
+* Artifact: springboot-jms
+* Name: springboot-jmsn
+* Package Name : net.javaguides.springboot
+* Packaging: jar (This is the default value)
+* Dependencies: Web, ActiveMQ
 Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it. Next, Unzip the downloaded zip file and import it into your favorite IDE.
 ## Packaging Structure
 Following is the packing structure of our Spring boot JMS applicatin -
