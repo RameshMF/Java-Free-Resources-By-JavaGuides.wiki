@@ -11,12 +11,12 @@ The ApplicationContext provides:
 * Inheritance from a parent context.
 
 # ApplicationContext Interface Methods
-String	getApplicationName() - This method returns a name for the deployed application that this context belongs to.
-AutowireCapableBeanFactory getAutowireCapableBeanFactory() - This method exposes AutowireCapableBeanFactory functionality for this context.
-String	getDisplayName() - This method is used to return a friendly name for current context.
-String	getId() - This method is used to return the unique id of this application context.
-ApplicationContext	getParent() - This method returns the parent context, or null if there is no parent and this is the root of the context hierarchy.
-long	getStartupDate() - This method is used to return the timestamp when this context was first loaded.
+* String	getApplicationName() - This method returns a name for the deployed application that this context belongs to.
+* AutowireCapableBeanFactory getAutowireCapableBeanFactory() - This method exposes AutowireCapableBeanFactory functionality for this context.
+* String	getDisplayName() - This method is used to return a friendly name for current context.
+* String	getId() - This method is used to return the unique id of this application context.
+* ApplicationContext	getParent() - This method returns the parent context, or null if there is no parent and this is the root of the context hierarchy.
+* long	getStartupDate() - This method is used to return the timestamp when this context was first loaded.
 
 # ApplicationContext Interface Class Diagram Hierarchy
 Below diagram shows the ApplicationContext interface hierarchy:
