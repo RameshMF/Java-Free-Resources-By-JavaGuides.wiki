@@ -1,12 +1,33 @@
 In this article, we will create a simple Spring boot + WebSocket web application that sends messages back and forth, between a browser and the server. WebSocket is a very thin, lightweight layer above TCP. It makes it very suitable to use "subprotocols" to embed messages. In this article, we’ll dive in and use STOMP messaging with Spring boot to create an interactive web application.
 
-Before getting started, let me explain a few concepts like what is WebSocket, STOMP, and SOCKJS etc.
-## What is WebSocket?
-WebSocket is a communication protocol that makes it possible to establish a two-way communication channel between a server and a client.
+Before getting started, let's familiar a few concepts like what is WebSocket, STOMP, and SOCKJS etc.
+## WebSocket Overview?
+The WebSocket protocol provides a standardized way to establish a full-duplex, two-way communication channel between client and server over a single TCP connection. It is a different TCP protocol from HTTP but is designed to work over HTTP, using ports 80 and 443 and allowing re-use of existing firewall rules.
 
-WebSocket works by first establishing a regular HTTP connection with the server and then upgrading it to a bidirectional WebSocket connection by sending an Upgrade header.
+A WebSocket interaction begins with an HTTP request that uses the HTTP Upgrade header to upgrade or, in this case, to switch to the WebSocket protocol. The following example shows such an interaction:
+```
+GET /spring-websocket-portfolio/portfolio HTTP/1.1
+Host: localhost:8080
+Upgrade: websocket 
+Connection: Upgrade 
+Sec-WebSocket-Key: Uc9l9TMkWGbHFD2qnFHltg==
+Sec-WebSocket-Protocol: v10.stomp, v11.stomp
+Sec-WebSocket-Version: 13
+Origin: http://localhost:8080
+```
+* The Upgrade header.
+* Using the Upgrade connection.
 
-WebSocket is supported in most modern web browsers and for browsers that don’t support it, we have libraries that provide fallbacks to other techniques like comet and long-polling.
+Instead of the usual 200 status code, a server with WebSocket support returns output similar to the following:
+```
+HTTP/1.1 101 Switching Protocols 
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: 1qVdfYHU9hPOl4JYYNXF623Gzn0=
+Sec-WebSocket-Protocol: v10.stomp
+Protocol switch
+```
+After a successful handshake, the TCP socket underlying the HTTP upgrade request remains open for both the client and the server to continue to send and receive messages.
 
 ## What is STOMP
 STOMP stands for Simple Text Oriented Messaging Protocol. It is a messaging protocol that defines the format and rules for data exchange.
@@ -28,9 +49,9 @@ Spring WebSocket is the Spring module that enables WebSocket-style messaging sup
 Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Let’s jump into the implementation of our HelloWorld WebSocket application.
 
 ## Tools and Technologies Used
-* Spring Boot - 2.0.5.RELEASE
+* Spring Boot - 2.1.4.RELEASE
 * JDK - 1.8 or later
-* Spring Framework - 5.0.8 RELEASE
+* Spring Framework - 5+
 * webjars
 * SOCKJS
 * STOMP
@@ -42,15 +63,15 @@ Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Let�
 There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
 
 Look at the above diagram, we have specified following details:
-Generate: Maven Project
-Java Version: 1.8 (Default)
-Spring Boot:2.0.5
-Group: com.javaguides.websocketdemo
-Artifact: springboot2-jpa-crud-example
-Name: springboot-websocket-stomp
-Package Name : com.javaguides.websocketdemo
-Packaging: jar (This is the default value)
-Dependencies: Web, Websocket
+* Generate: Maven Project
+* Java Version: 1.8 (Default)
+* Spring Boot:2.0.5
+* Group: com.javaguides.websocketdemo
+* Artifact: springboot-stomp-websocket
+* Name: springboot-stomp-websocket
+* Package Name : com.hello
+* Packaging: jar (This is the default value)
+* Dependencies: Web, Websocket
 Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it. Next, Unzip the downloaded zip file and import it into your favorite IDE.
 
 ## Create a resource representation class
