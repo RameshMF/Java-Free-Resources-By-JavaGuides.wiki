@@ -51,7 +51,7 @@ Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Letâ€
 ## Tools and Technologies Used
 * Spring Boot - 2.1.4.RELEASE
 * JDK - 1.8 or later
-* Spring Framework - 5+
+* Spring Framework - 5.1.6 RELEASE
 * webjars
 * SOCKJS
 * STOMP
@@ -60,25 +60,17 @@ Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Letâ€
 * IDE - Eclipse or Spring Tool Suite (STS)
 
 ## Creating and Importing a Project
-There are many ways to create a Spring Boot application. The simplest way is to use Spring Initializr at http://start.spring.io/, which is an online Spring Boot application generator.
+Let's create a Spring boot project using the following articles:
 
-Look at the above diagram, we have specified following details:
-* Generate: Maven Project
-* Java Version: 1.8 (Default)
-* Spring Boot:2.0.5
-* Group: com.javaguides.websocketdemo
-* Artifact: springboot-stomp-websocket
-* Name: springboot-stomp-websocket
-* Package Name : com.hello
-* Packaging: jar (This is the default value)
-* Dependencies: Web, Websocket
-Once, all the details are entered, click on Generate Project button will generate a spring boot project and downloads it. Next, Unzip the downloaded zip file and import it into your favorite IDE.
+## Project Structure
+Refer below screenshot to create project or packaging structure:
 
+diagram here
 ## Create a resource representation class
 We are exchanges message in JSON format over STOMP protocol so let's create two Java classes Greeting and HelloMessage.
 ### HelloMessage
 ```java
-package com.javaguides.websocketdemo;
+package net.javaguides.springboot.websocket.model
 
 public class HelloMessage {
 
@@ -101,7 +93,7 @@ public class HelloMessage {
 ```
 ### Greeting.java
 ```java
-package com.javaguides.websocketdemo;
+package net.javaguides.springboot.websocket.model
 
 public class Greeting {
 
@@ -124,15 +116,20 @@ Next, youâ€™ll create a controller to receive the hello message and send a greet
 ## Create a message-handling controller
 In Springâ€™s approach to working with STOMP messaging, STOMP messages can be routed to @Controller classes. For example, the GreetingController is mapped to handle messages to destination "/hello".
 ```java
-package com.javaguides.websocketdemo;
+package net.javaguides.springboot.websocket.controller;
 
 import org.springframework.messaging.handler.annotation.MessageMapping;
+
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.util.HtmlUtils;
 
+import net.javaguides.springboot.websocket.model.Greeting;
+import net.javaguides.springboot.websocket.model.HelloMessage;
+
 @Controller
 public class GreetingController {
+
 
     @MessageMapping("/hello")
     @SendTo("/topic/greetings")
@@ -140,22 +137,20 @@ public class GreetingController {
         Thread.sleep(1000); // simulated delay
         return new Greeting("Hello, " + HtmlUtils.htmlEscape(message.getName()) + "!");
     }
+
 }
+
 ```
 The @MessageMapping annotation ensures that if a message is sent to destination "/hello", then the greeting() method is called.
 
 The payload of the message is bound to a HelloMessage object which is passed into greeting().
-
-Internally, the implementation of the method simulates a processing delay by causing the thread to sleep for 1 second. This is to demonstrate that after the client sends a message, the server can take as long as it needs to process the message asynchronously. The client may continue with whatever work it needs to do without waiting on the response.
-
-After the 1 second delay, the greeting() method creates a Greeting object and returns it. The return value is broadcast to all subscribers to "/topic/greetings" as specified in the @SendTo annotation. Note that the name from the input message is sanitized since in this case it will be echoed back and re-rendered in the browser DOM on the client side.
 
 ## Configure Spring for STOMP messaging
 Now that the essential components of the service are created, you can configure Spring to enable WebSocket and STOMP messaging.
 
 Create a Java class named WebSocketConfig that looks like this:
 ```java
-package com.javaguides.websocketdemo;
+package net.javaguides.springboot.websocket.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -177,9 +172,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws").withSockJS();
     }
+
 }
 ```
-WebSocketConfig is annotated with @Configuration to indicate that it is a Spring configuration class. It is also annotated @EnableWebSocketMessageBroker. As its name suggests, @EnableWebSocketMessageBroker enables WebSocket message handling, backed by a message broker.
+WebSocketConfig is annotated with @Configuration to indicate that it is a Spring configuration class. The @EnableWebSocketMessageBroker enables WebSocket message handling, backed by a message broker.
 
 The configureMessageBroker() method implements the default method in WebSocketMessageBrokerConfigurer to configure the message broker. It starts by calling enableSimpleBroker() to enable a simple memory-based message broker to carry the greeting messages back to the client on destinations prefixed with "/topic". It also designates the "/app" prefix for messages that are bound for @MessageMapping-annotated methods. This prefix will be used to define all the message mappings; for example, "/app/hello" is the endpoint that the GreetingController.greeting() method is mapped to handle.
 
@@ -254,7 +250,7 @@ This HTML file imports the SockJS and STOMP javascript libraries that will be us
 Letâ€™s create that file:
 
 src/main/resources/static/app.js:
-```
+```javascript
 var stompClient = null;
 
 function setConnected(connected) {
@@ -312,3 +308,12 @@ $(function () {
 });
 
 ```
+## Running the Application
+We have successfully developed spring boot websocket example. Now it's time to deploy our application in a servlet container(embedded tomcat). Two ways we can start the standalone Spring boot application.
+From the root directory of the application and type the following command to run it -
+```
+$ mvn spring-boot:run
+```
+From your IDE, run the Application.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
+
+## Demo
