@@ -1,7 +1,7 @@
 In this article, we will create a simple Spring boot + WebSocket web application that sends messages back and forth, between a browser and the server. WebSocket is a very thin, lightweight layer above TCP. It makes it very suitable to use "subprotocols" to embed messages. In this article, we’ll dive in and use STOMP messaging with Spring boot to create an interactive web application.
 
 Before getting started, let's familiar a few concepts like what is WebSocket, STOMP, and SOCKJS etc.
-## WebSocket Overview?
+# WebSocket Overview?
 The WebSocket protocol provides a standardized way to establish a full-duplex, two-way communication channel between client and server over a single TCP connection. It is a different TCP protocol from HTTP but is designed to work over HTTP, using ports 80 and 443 and allowing re-use of existing firewall rules.
 
 A WebSocket interaction begins with an HTTP request that uses the HTTP Upgrade header to upgrade or, in this case, to switch to the WebSocket protocol. The following example shows such an interaction:
@@ -29,12 +29,12 @@ Protocol switch
 ```
 After a successful handshake, the TCP socket underlying the HTTP upgrade request remains open for both the client and the server to continue to send and receive messages.
 
-## What is STOMP
+# What is STOMP
 STOMP stands for Simple Text Oriented Messaging Protocol. It is a messaging protocol that defines the format and rules for data exchange.
 
 Why do we need STOMP? Well, WebSocket is just a communication protocol. It doesn’t define things like - How to send a message only to users who are subscribed to a particular topic, or how to send a message to a particular user. We need STOMP for these functionalities.
 
-## what is SockJS?
+# what is SockJS?
 SockJS is a browser JavaScript library that provides a WebSocket-like object. SockJS gives you a coherent, cross-browser, Javascript API which creates a low latency, full duplex, cross-domain communication channel between the browser and the web server.
 
 Under the hood, SockJS tries to use native WebSockets first. If that fails it can use a variety of browser-specific transport protocols and presents them through WebSocket-like abstractions.
@@ -43,12 +43,12 @@ SockJS is used to enable fallback options for browsers that don’t support WebS
 
 Read more about SOCKJS and  SockJS Fallback at https://docs.spring.io/spring-framework/docs/current/spring-framework-reference/web.html#websocket-fallback
 
-## Spring WebSocket
+# Spring WebSocket
 Spring WebSocket is the Spring module that enables WebSocket-style messaging support. As Spring WebSocket’s documentation states, the WebSocket protocol defines an important new capability for web applications: full-duplex, two-way communication between client and server.
 
 Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Let’s jump into the implementation of our HelloWorld WebSocket application.
 
-## Tools and Technologies Used
+# Tools and Technologies Used
 * Spring Boot - 2.1.4.RELEASE
 * JDK - 1.8 or later
 * Spring Framework - 5.1.6 RELEASE
@@ -59,16 +59,16 @@ Well, now that we know what WebSocket, STOMP, SOCKJS and Spring WebSocket. Let�
 * Maven - 3.2+
 * IDE - Eclipse or Spring Tool Suite (STS)
 
-## Creating and Importing a Project
+# Creating and Importing a Project
 Let's create a Spring boot project using the following articles:
 
-## Project Structure
+# Project Structure
 Refer below screenshot to create project or packaging structure:
 
 diagram here
-## Create a resource representation class
+# Create a resource representation class
 We are exchanges message in JSON format over STOMP protocol so let's create two Java classes Greeting and HelloMessage.
-### HelloMessage
+## HelloMessage
 ```java
 package net.javaguides.springboot.websocket.model
 
@@ -91,7 +91,7 @@ public class HelloMessage {
     }
 }
 ```
-### Greeting.java
+## Greeting.java
 ```java
 package net.javaguides.springboot.websocket.model
 
@@ -113,7 +113,7 @@ public class Greeting {
 Spring will use the Jackson JSON library to automatically marshal instances of type Greeting into JSON.
 
 Next, you’ll create a controller to receive the hello message and send a greeting message.
-## Create a message-handling controller
+# Create a message-handling controller
 In Spring’s approach to working with STOMP messaging, STOMP messages can be routed to @Controller classes. For example, the GreetingController is mapped to handle messages to destination "/hello".
 ```java
 package net.javaguides.springboot.websocket.controller;
@@ -145,7 +145,7 @@ The @MessageMapping annotation ensures that if a message is sent to destination 
 
 The payload of the message is bound to a HelloMessage object which is passed into greeting().
 
-## Configure Spring for STOMP messaging
+# Configure Spring for STOMP messaging
 Now that the essential components of the service are created, you can configure Spring to enable WebSocket and STOMP messaging.
 
 Create a Java class named WebSocketConfig that looks like this:
@@ -181,7 +181,7 @@ The configureMessageBroker() method implements the default method in WebSocketMe
 
 The registerStompEndpoints() method registers the "/ws" endpoint, enabling SockJS fallback options so that alternate transports may be used if WebSocket is not available. The SockJS client will attempt to connect to "/ws" and use the best transport available (websocket, xhr-streaming, xhr-polling, etc).
 
-## Create a browser client
+# Create a browser client
 With the server side pieces in place, now let’s turn our attention to the JavaScript client that will send messages to and receive messages from the server side.
 
 Create an index.html file that looks like this:
@@ -308,7 +308,7 @@ $(function () {
 });
 
 ```
-## Running the Application
+# Running the Application
 We have successfully developed spring boot websocket example. Now it's time to deploy our application in a servlet container(embedded tomcat). Two ways we can start the standalone Spring boot application.
 From the root directory of the application and type the following command to run it -
 ```
