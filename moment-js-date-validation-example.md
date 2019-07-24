@@ -19,7 +19,7 @@ If you are opting for this method, make sure you have Node.js and npm installed 
 npm install moment
 ```
 Create a JavaScript file named "test.js" and add the following code to it:
-```
+```javascript
 var moment = require('moment');
 var a = moment().toString();
 console.log(a);
