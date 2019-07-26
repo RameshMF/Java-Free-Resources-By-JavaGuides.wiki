@@ -24,7 +24,7 @@ public class HelloWorld extends Application {
 ```
 Note that in above example HelloWorld extends javafx.application.Application class.
 
-# Implementing start() method
+## Implementing start() method
 All subclasses of the javafx.application.Application class must implement the abstract start() method of the Application class (or be an abstract subclass of Application itself).
 
 The start() method is called when the JavaFX application is started. Here is the example from above, but with the start() method implemented:
@@ -74,7 +74,7 @@ public class HelloWorld extends Application {
 ```
 From above program, the main() method calls the static launch() method with the command line parameters. The launch() method is a static method located in the Application class. This method launches the JavaFX runtime and your JavaFX application.
 
-## Adding a Scene
+## Adding a Scene to Stage
 The previous JavaFX examples only open a window, but nothing is displayed inside this window. To display something inside the JavaFX application window you must add a Scene to the Stage object. This is done inside the start() method.
 
 All components to be displayed inside a JavaFX application must be located inside a scene. The names for "stage" and "scene" are inspired by a theater. A stage can display multiple scenes, just like in a theater play. Similarly, a computer game could have a menu scene, a game scene, a game over scene, a high score scene etc.
@@ -115,14 +115,14 @@ diagram here
 # Lifecycle of a JavaFX application
 
 The entry point for JavaFX applications is the Application class. JavaFX runtime does the following, in order, whenever an application is launched: 
-1.Constructs an instance of the specified Application class
-2.Calls the init method
-3.Calls the start method
-4.Waits for the application to finish, which happens when either of the following occurs: 
+1. Constructs an instance of the specified Application class
+1. Calls the init method
+1. Calls the start method
+1. Waits for the application to finish, which happens when either of the following occurs: 
 * the application calls Platform.exit
 * the last window has been closed and the implicitExitattribute on Platform is true
 
-5.Calls the stop method
+1. Calls the stop method
 
 Note that the start method is abstract and must be overridden. The init and stop methods have concrete implementations that do nothing.
 
