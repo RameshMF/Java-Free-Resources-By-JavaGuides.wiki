@@ -1,9 +1,35 @@
 In this tutorial, we will learn how to implement step by step one-to-many bidirectional entity mapping using JPA and Hibernate and MySQL database.
 
+In this example, one Instructor can have many Courses and many Courses belongs to one Instructor only.
+
+We will implement CRUD (create/save, read, update, delete) operations for Instructor and Course entities.
+For Instructor DAO CRUD operations:
+```java
+void saveInstructor(Instructor instructor);
+
+void updateInstructor(Instructor instructor);
+
+void deleteInstructor(int id);
+
+Instructor getInstructor(int id);
+```
+For Course DAO CRUD operations:
+```java
+void saveCourse(Course course);
+
+void updateCourse(Course course);
+
+void deleteCourse(int id);
+
+Course getCourse(int id);
+```
+
 # Overview
 Simply put, one-to-many mapping means that one row in a table is mapped to multiple rows in another table.
 
 Let’s look at the following entity-relationship diagram to see a one-to-many association:
+
+One Instructor can have many courses.
 
 
 # Development Steps
